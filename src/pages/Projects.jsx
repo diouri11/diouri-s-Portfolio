@@ -38,7 +38,7 @@ const projects = [
     },
     {
         id: "winxo",
-        title: "Winxo Dashboard",
+        title: "Winxo fleet management ",
         category: "Full-Stack",
         icon: LayoutDashboard,
         summary: "A full-stack management dashboard for service stations and payment terminals developed during my internship.",
@@ -63,7 +63,7 @@ const projects = [
         demo: null,
     },
     {
-        id: "library",
+        id: "library management",
         title: "Library Management System",
         category: "Full-Stack",
         icon: Database,
@@ -75,6 +75,19 @@ const projects = [
         github: null,
         demo: null,
     },
+    {
+        id: "MeatPrd",
+        title: "Meat Productivity gestion  ",
+        category: "Full-Stack",
+        icon: LayoutDashboard,
+        summary: "A full-stack project exploring new ideas and approaches.",
+        stack: ["Research", "Design", "Prototyping"],
+        features: ["Idea exploration", "Design thinking", "Prototyping"],
+        flow: ["Idea generation", "Design process", "Prototyping"],
+        image: null,
+        github: null,
+        demo: null,
+    }
 ];
 
 const categories = ["All", ...new Set(projects.map(project => project.category))];
