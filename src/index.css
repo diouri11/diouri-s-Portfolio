@@ -1,0 +1,768 @@
+
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ==================================================
+   LIGHT MODE — QUIET LUXURY
+================================================== */
+
+:root {
+    color-scheme: light;
+
+    /* Backgrounds */
+    --background: #F7F4ED;
+    --foreground: #30241F;
+
+    /* Primary */
+    --primary: #5C4033;
+    --primary-hover: #453026;
+    --primary-foreground: #FCFAF6;
+
+    /* Secondary */
+    --secondary: #E8DFD0;
+    --secondary-hover: #D6C7B2;
+    --secondary-foreground: #30241F;
+
+    /* Accent */
+    --accent: #722F37;
+    --accent-hover: #501C24;
+    --accent-foreground: #FCFAF6;
+
+    /* Cards */
+    --card: #FCFAF6;
+    --card-hover: #F0E9DE;
+    --card-foreground: #30241F;
+
+    /* Muted */
+    --muted: #E8DFD0;
+    --muted-foreground: #75675C;
+
+    /* Borders and Inputs */
+    --border: #D6C7B2;
+    --input: #B8A58F;
+    --ring: #722F37;
+
+    /* Luxury Colors */
+    --gold: #B49A70;
+    --burgundy: #722F37;
+    --oxblood: #501C24;
+    --beige: #E8DFD0;
+    --espresso: #30241F;
+
+    /* Status Colors */
+    --success: #386641;
+    --danger: #A12636;
+    --warning: #946B2D;
+    --info: #456B80;
+
+    /* Navbar */
+    --navbar: rgb(247 244 237 / 0.85);
+
+    /* Gradients */
+    --gradient-start: #5C4033;
+    --gradient-end: #722F37;
+
+    /* Shadows */
+    --card-shadow: 0 8px 30px rgb(48 36 31 / 0.06);
+    --button-shadow: 0 4px 12px rgb(48 36 31 / 0.12);
+    --glow-shadow: 0 0 30px rgb(114 47 55 / 0.15);
+}
+
+/* ==================================================
+   DARK MODE — CHARCOAL & OXBLOOD
+================================================== */
+
+.dark {
+    color-scheme: dark;
+
+    /* Backgrounds */
+    --background: #141414;
+    --foreground: #F0EBE3;
+
+    /* Primary */
+    --primary: #C8B49A;
+    --primary-hover: #E8DFD0;
+    --primary-foreground: #141414;
+
+    /* Secondary */
+    --secondary: #292929;
+    --secondary-hover: #353535;
+    --secondary-foreground: #F0EBE3;
+
+    /* Accent */
+    --accent: #D0808B;
+    --accent-hover: #E39CA5;
+    --accent-foreground: #141414;
+
+    /* Cards */
+    --card: #1E1E1E;
+    --card-hover: #292929;
+    --card-foreground: #F0EBE3;
+
+    /* Muted */
+    --muted: #292929;
+    --muted-foreground: #A3A3A3;
+
+    /* Borders and Inputs */
+    --border: #3D3D3D;
+    --input: #666666;
+    --ring: #D0808B;
+
+    /* Luxury Colors */
+    --gold: #B49A70;
+    --burgundy: #722F37;
+    --oxblood: #501C24;
+    --beige: #C8B49A;
+    --espresso: #30241F;
+
+    /* Status Colors */
+    --success: #81B29A;
+    --danger: #E08080;
+    --warning: #D4AD70;
+    --info: #8EADBF;
+
+    /* Navbar */
+    --navbar: rgb(20 20 20 / 0.85);
+
+    /* Gradients */
+    --gradient-start: #C8B49A;
+    --gradient-end: #D0808B;
+
+    /* Shadows */
+    --card-shadow: 0 8px 30px rgb(0 0 0 / 0.3);
+    --button-shadow: 0 4px 12px rgb(0 0 0 / 0.25);
+    --glow-shadow: 0 0 30px rgb(114 47 55 / 0.3);
+}
+
+/* ==================================================
+   DYNAMIC TAILWIND THEME
+================================================== */
+
+@theme inline {
+
+    /* Backgrounds */
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+
+    /* Primary */
+    --color-primary: var(--primary);
+    --color-primary-hover: var(--primary-hover);
+    --color-primary-foreground: var(--primary-foreground);
+
+    /* Secondary */
+    --color-secondary: var(--secondary);
+    --color-secondary-hover: var(--secondary-hover);
+    --color-secondary-foreground: var(--secondary-foreground);
+
+    /* Accent */
+    --color-accent: var(--accent);
+    --color-accent-hover: var(--accent-hover);
+    --color-accent-foreground: var(--accent-foreground);
+
+    /* Cards */
+    --color-card: var(--card);
+    --color-card-hover: var(--card-hover);
+    --color-card-foreground: var(--card-foreground);
+
+    /* Muted */
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+
+    /* Borders */
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+
+    /* Luxury Colors */
+    --color-gold: var(--gold);
+    --color-burgundy: var(--burgundy);
+    --color-oxblood: var(--oxblood);
+    --color-beige: var(--beige);
+    --color-espresso: var(--espresso);
+
+    /* Status Colors */
+    --color-success: var(--success);
+    --color-danger: var(--danger);
+    --color-warning: var(--warning);
+    --color-info: var(--info);
+
+    /* Navbar */
+    --color-navbar: var(--navbar);
+
+    /* Gradients */
+    --color-gradient-start: var(--gradient-start);
+    --color-gradient-end: var(--gradient-end);
+
+    /* Shadows */
+    --shadow-card: var(--card-shadow);
+    --shadow-button: var(--button-shadow);
+    --shadow-glow: var(--glow-shadow);
+}
+
+/* ==================================================
+   STATIC TAILWIND THEME
+================================================== */
+
+@theme {
+
+    /* Typography */
+    --font-heading: "Cormorant Garamond", Georgia, serif;
+    --font-body: "Manrope", sans-serif;
+    --font-code: "JetBrains Mono", monospace;
+
+    /* Font Sizes */
+    --text-caption: 0.75rem;
+    --text-label: 0.875rem;
+    --text-subtitle: 1.25rem;
+
+    --text-title: clamp(1.75rem, 4vw, 3rem);
+    --text-section: clamp(2.5rem, 5vw, 4.5rem);
+    --text-hero: clamp(3.5rem, 10vw, 9rem);
+    --text-display: clamp(4rem, 13vw, 12rem);
+
+    /* Letter Spacing */
+    --tracking-luxury: 0.25em;
+    --tracking-editorial: -0.04em;
+
+    /* Spacing */
+    --spacing-navbar: 80px;
+    --spacing-section: clamp(64px, 10vw, 120px);
+    --spacing-card: 32px;
+    --spacing-sidebar: 280px;
+    --spacing-gutter: clamp(16px, 5vw, 80px);
+
+    /* Containers */
+    --container-content: 1440px;
+    --container-reading: 760px;
+
+    /* Border Radius */
+    --radius-button: 4px;
+    --radius-card: 8px;
+    --radius-image: 6px;
+    --radius-modal: 12px;
+
+    /* Breakpoints */
+    --breakpoint-3xl: 120rem;
+
+    /* Transition Timing */
+    --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+
+    /* Animations */
+    --animate-fade-in: fade-in 0.8s ease-out both;
+
+    --animate-slide-up:
+        slide-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+
+    --animate-slide-left:
+        slide-left 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+
+    --animate-slide-right:
+        slide-right 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+
+    --animate-scale-in:
+        scale-in 0.6s ease-out both;
+
+    --animate-float:
+        float 5s ease-in-out infinite;
+
+    --animate-reveal:
+        reveal 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+
+    /* Keyframes */
+
+    @keyframes fade-in {
+        from {
+            opacity: 0;
+        }
+
+        to {
+            opacity: 1;
+        }
+    }
+
+    @keyframes slide-up {
+        from {
+            opacity: 0;
+            transform: translateY(40px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes slide-left {
+        from {
+            opacity: 0;
+            transform: translateX(40px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+
+    @keyframes slide-right {
+        from {
+            opacity: 0;
+            transform: translateX(-40px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+
+    @keyframes scale-in {
+        from {
+            opacity: 0;
+            transform: scale(0.95);
+        }
+
+        to {
+            opacity: 1;
+            transform: scale(1);
+        }
+    }
+
+    @keyframes float {
+        0%, 100% {
+            transform: translateY(0);
+        }
+
+        50% {
+            transform: translateY(-12px);
+        }
+    }
+
+    @keyframes reveal {
+        from {
+            clip-path: inset(0 100% 0 0);
+        }
+
+        to {
+            clip-path: inset(0 0 0 0);
+        }
+    }
+}
+
+/* ==================================================
+   GLOBAL BASE STYLES
+================================================== */
+
+@layer base {
+
+    html {
+        @apply scroll-smooth;
+
+        scroll-padding-top: var(--spacing-navbar);
+    }
+
+    body {
+        @apply bg-background text-foreground;
+        @apply font-body antialiased;
+        @apply transition-colors duration-500;
+
+        margin: 0;
+        min-height: 100dvh;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        @apply font-heading font-semibold;
+        @apply tracking-editorial;
+    }
+
+    p {
+        @apply leading-relaxed;
+    }
+
+    a {
+        @apply transition-colors duration-300;
+    }
+
+    button {
+        @apply cursor-pointer;
+    }
+
+    button:disabled {
+        @apply cursor-not-allowed opacity-50;
+    }
+
+    img {
+        @apply max-w-full;
+    }
+
+    ::selection {
+        @apply bg-accent text-accent-foreground;
+    }
+
+    :focus-visible {
+        @apply outline-2 outline-offset-4 outline-ring;
+    }
+
+    ::-webkit-scrollbar {
+        width: 7px;
+        height: 7px;
+    }
+
+    ::-webkit-scrollbar-track {
+        background: var(--background);
+    }
+
+    ::-webkit-scrollbar-thumb {
+        background: var(--border);
+        border-radius: 10px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+        background: var(--primary);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+        html {
+            scroll-behavior: auto;
+        }
+
+        *,
+        *::before,
+        *::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+        }
+    }
+}
+
+/* ==================================================
+   REUSABLE COMPONENTS
+================================================== */
+
+@layer components {
+
+    /* Layout */
+
+    .section-container {
+        @apply w-full max-w-content mx-auto px-gutter;
+    }
+
+    .section-wrapper {
+        @apply py-section;
+    }
+
+    .reading-container {
+        @apply max-w-reading mx-auto;
+    }
+
+    /* Typography */
+
+    .hero-title {
+        @apply font-heading text-hero;
+        @apply leading-none tracking-editorial;
+    }
+
+    .section-title {
+        @apply font-heading text-section;
+        @apply leading-tight tracking-editorial;
+    }
+
+    .section-label {
+        @apply font-code text-caption;
+        @apply uppercase tracking-luxury text-accent;
+    }
+
+    .section-description {
+        @apply text-muted-foreground;
+        @apply text-base md:text-lg leading-relaxed;
+    }
+
+    /* Primary Button */
+
+    .btn-primary {
+        @apply inline-flex items-center justify-center gap-3;
+        @apply bg-primary text-primary-foreground;
+        @apply px-8 py-4 rounded-button;
+        @apply text-sm font-semibold;
+        @apply hover:bg-primary-hover;
+        @apply transition-all duration-500 ease-luxury;
+    }
+
+    /* Secondary Button */
+
+    .btn-secondary {
+        @apply inline-flex items-center justify-center gap-3;
+        @apply bg-secondary text-secondary-foreground;
+        @apply px-8 py-4 rounded-button;
+        @apply text-sm font-semibold;
+        @apply hover:bg-secondary-hover;
+        @apply transition-all duration-500 ease-luxury;
+    }
+
+    /* Accent Button */
+
+    .btn-accent {
+        @apply inline-flex items-center justify-center gap-3;
+        @apply bg-accent text-accent-foreground;
+        @apply px-8 py-4 rounded-button;
+        @apply text-sm font-semibold;
+        @apply hover:bg-accent-hover;
+        @apply transition-all duration-500 ease-luxury;
+    }
+
+    /* Dark Red Button */
+
+    .btn-burgundy {
+        @apply inline-flex items-center justify-center gap-3;
+        @apply bg-burgundy text-white;
+        @apply px-8 py-4 rounded-button;
+        @apply text-sm font-semibold;
+        @apply hover:bg-oxblood;
+        @apply transition-all duration-500 ease-luxury;
+    }
+
+    /* Outline Button */
+
+    .btn-outline {
+        @apply inline-flex items-center justify-center gap-3;
+        @apply border border-primary text-primary;
+        @apply px-8 py-4 rounded-button;
+        @apply text-sm font-semibold;
+        @apply hover:bg-primary hover:text-primary-foreground;
+        @apply transition-all duration-500 ease-luxury;
+    }
+
+    /* Ghost Button */
+
+    .btn-ghost {
+        @apply inline-flex items-center justify-center gap-3;
+        @apply text-foreground px-6 py-3 rounded-button;
+        @apply hover:bg-secondary hover:text-primary;
+        @apply transition-all duration-300;
+    }
+
+    /* Icon Button */
+
+    .btn-icon {
+        @apply inline-flex items-center justify-center;
+        @apply size-11 rounded-button;
+        @apply border border-border text-foreground;
+        @apply hover:bg-secondary hover:text-accent;
+        @apply transition-all duration-300;
+    }
+
+    /* Cards */
+
+    .portfolio-card {
+        @apply bg-card text-card-foreground;
+        @apply border border-border rounded-card;
+        @apply p-6 md:p-card shadow-card;
+        @apply hover:border-accent/50;
+        @apply transition-all duration-500 ease-luxury;
+    }
+
+    .project-card {
+        @apply bg-card border border-border;
+        @apply rounded-card overflow-hidden;
+        @apply hover:border-accent/50;
+        @apply transition-all duration-500 ease-luxury;
+    }
+
+    .skill-card {
+        @apply flex flex-col items-center justify-center gap-4;
+        @apply bg-card border border-border rounded-card;
+        @apply p-6 text-center;
+        @apply hover:bg-card-hover hover:border-accent/50;
+        @apply transition-all duration-500 ease-luxury;
+    }
+
+    /* Navigation */
+
+    .navbar {
+        @apply fixed top-0 inset-x-0 z-50;
+        @apply bg-navbar backdrop-blur-xl;
+        @apply border-b border-border;
+    }
+
+    .nav-link {
+        @apply relative text-sm font-medium;
+        @apply text-muted-foreground hover:text-accent;
+        @apply transition-colors duration-300;
+    }
+
+    .nav-link::after {
+        content: "";
+
+        @apply absolute -bottom-2 left-0;
+        @apply h-px w-0 bg-accent;
+        @apply transition-all duration-500 ease-luxury;
+    }
+
+    .nav-link:hover::after,
+    .nav-link.active::after {
+        @apply w-full;
+    }
+
+    .nav-link.active {
+        @apply text-accent;
+    }
+
+    /* Badges */
+
+    .badge {
+        @apply inline-flex items-center gap-2;
+        @apply bg-secondary text-secondary-foreground;
+        @apply border border-border;
+        @apply px-3 py-1.5 rounded-button;
+        @apply text-xs font-code;
+    }
+
+    .badge-accent {
+        @apply inline-flex items-center gap-2;
+        @apply bg-accent/10 text-accent;
+        @apply border border-accent/30;
+        @apply px-3 py-1.5 rounded-button;
+        @apply text-xs font-code;
+    }
+
+    /* Forms */
+
+    .form-label {
+        @apply block mb-2 text-sm font-semibold;
+        @apply text-foreground;
+    }
+
+    .form-input {
+        @apply w-full bg-background text-foreground;
+        @apply border border-input rounded-button;
+        @apply px-4 py-3.5;
+        @apply placeholder:text-muted-foreground;
+        @apply focus:border-accent focus:ring-2 focus:ring-accent/20;
+        @apply transition-all duration-300;
+    }
+
+    .form-textarea {
+        @apply w-full min-h-40 resize-y;
+        @apply bg-background text-foreground;
+        @apply border border-input rounded-button;
+        @apply px-4 py-3.5;
+        @apply placeholder:text-muted-foreground;
+        @apply focus:border-accent focus:ring-2 focus:ring-accent/20;
+        @apply transition-all duration-300;
+    }
+
+    /* Decorative Elements */
+
+    .luxury-divider {
+        @apply h-px w-full bg-border;
+    }
+
+    .accent-line {
+        @apply h-px w-20 bg-accent;
+    }
+
+    .gold-line {
+        @apply h-px w-20 bg-gold;
+    }
+
+    /* Footer */
+
+    .footer {
+        @apply bg-card border-t border-border;
+        @apply py-10 text-muted-foreground;
+    }
+
+    .social-link {
+        @apply inline-flex items-center justify-center;
+        @apply size-11 rounded-full;
+        @apply border border-border text-muted-foreground;
+        @apply hover:bg-accent hover:text-accent-foreground;
+        @apply hover:border-accent;
+        @apply transition-all duration-300;
+    }
+}
+
+/* ==================================================
+   CUSTOM UTILITIES
+================================================== */
+
+@utility flex-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+@utility grid-center {
+    display: grid;
+    place-items: center;
+}
+
+@utility gradient-text {
+    @apply bg-linear-to-r from-gradient-start to-gradient-end;
+    @apply bg-clip-text text-transparent;
+}
+
+@utility glass {
+    @apply bg-navbar backdrop-blur-xl;
+    @apply border border-border;
+}
+
+@utility luxury-transition {
+    @apply transition-all duration-500 ease-luxury;
+}
+
+@utility text-balance {
+    text-wrap: balance;
+}
+
+@utility hide-scrollbar {
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+        display: none;
+    }
+}
+
+@utility hover-lift {
+    @apply transition-transform duration-500 ease-luxury;
+
+    &:hover {
+        transform: translateY(-6px);
+    }
+}
+
+@utility image-zoom {
+    overflow: hidden;
+
+    & img {
+        @apply transition-transform duration-700 ease-luxury;
+    }
+
+    &:hover img {
+        transform: scale(1.05);
+    }
+}
+
+@utility delay-200ms {
+    animation-delay: 200ms;
+}
+
+@utility delay-400ms {
+    animation-delay: 400ms;
+}
+
+@utility delay-600ms {
+    animation-delay: 600ms;
+}
+
+@utility delay-800ms {
+    animation-delay: 800ms;
+}
